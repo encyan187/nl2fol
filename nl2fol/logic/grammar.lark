@@ -1,0 +1,18 @@
+// logic/grammar.lark: the grammar for rules and axioms, loaded by logic/parser.py.
+// Owner: Person A · Stage (b)
+//
+// TODO: write it in lark syntax. Spec from docs/BRIEFING.md:
+//   rule     := "forall x." "(" premise "->" ["!"] CONCLUSION "(x)" ")"
+//   axiom    := "forall x." "(" premise ")"
+//   premise  := conj ("|" conj)*
+//   conj     := neg ("&" neg)*
+//   neg      := "!" neg | "(" premise ")" | atom
+//   atom     := PREDICATE "(x)" | FUNCTION "(x)" CMP NUMBER
+//   CMP      := "<" | "<=" | ">" | ">=" | "==" | "!="
+//   NUMBER   := ["-"] digits
+// Precedence: ! before & before |. The variable is always x. Whitespace is ignored.
+// Uppercase names = predicates and conclusions, lowercase names = functions.
+//
+// DECIDE: decimals in NUMBER?
+// DECIDE: comparing two functions, e.g. value(x) > budget(x)?
+// DECIDE: a number on the left side, e.g. 50000 < value(x)?

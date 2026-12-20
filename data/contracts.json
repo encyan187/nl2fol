@@ -1,0 +1,4 @@
+{
+  "_note": "OPTIONAL, see nl2fol/extras/apply_rules.py. A few example contracts with values for the vocabulary's functions and predicates. DECIDE: format.",
+  "contracts": []
+}

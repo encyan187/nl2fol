@@ -1,0 +1,11 @@
+# never put the API key into the image
+.env
+
+.git
+.venv/
+__pycache__/
+.pytest_cache/
+.DS_Store
+
+# DECIDE: exclude .cache/ as well? Not if the LLM cache is copied into the
+# image (see the cache DECIDE in Dockerfile).

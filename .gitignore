@@ -1,0 +1,15 @@
+# secrets
+.env
+
+# LLM disk cache
+.cache/
+
+# Python
+__pycache__/
+.pytest_cache/
+.venv/
+
+# macOS
+.DS_Store
+
+# DECIDE: commit the output/ folder (JSON results) or not

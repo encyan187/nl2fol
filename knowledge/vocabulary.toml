@@ -1,0 +1,97 @@
+# knowledge/vocabulary.toml: the fixed vocabulary for the procurement domain.
+# The LLM may only use these symbols. Loaded by nl2fol/logic/vocabulary.py.
+# Owner: together · Stage (a)
+#
+# DRAFT SUGGESTION, to be agreed together. Built from:
+#   [U] UNDP "Procurement Methods" chapter (thresholds, methods, direct contracting)
+#   [N] data/example_procurement.txt (Nordwind example text)
+#   [C] contract-review policies (e.g. Santa Clara University, Washington and Lee)
+#
+# One vocabulary for the whole procurement domain, reused for every input text.
+# A new text only adds symbols for concepts it really needs; its UNSUPPORTED
+# list shows which ones.
+#
+# Format rules:
+# - one sort: Contract; x stands for one purchase and the contract that results from it
+# - every symbol takes one contract (x)
+# - functions lowercase, predicates and conclusions uppercase
+# - every symbol has a one-line meaning (with unit); only the meaning text goes
+#   into the prompt (these # comments do not)
+# - predicates: premises only; conclusions: right side of a rule only
+# - axioms use the rule grammar without "->", and only functions and predicates
+#
+# Vocabulary rules (so that Z3 can compare rules from different sections and texts):
+# - one concept, one symbol: no two symbols with the same or overlapping meaning
+# - the meaning is the definition; the name is only a label
+# - thresholds stay numbers: value(x) > 100000, never a predicate like "LargeContract"
+# - conclusions are obligations ("must"); a permission ("may") ends in Allowed
+#
+# DECIDE: agree on this list (add, merge, rename, delete)
+# DECIDE: value is in the currency of the document (EUR or USD), never converted.
+#         OK, or one currency only?
+# DECIDE: the procurement methods exclude each other (one method per purchase),
+#         but the Z3 checks only compare rules with the SAME conclusion, so two
+#         rules that require different methods for one purchase go unnoticed.
+#         Possible extension: a list of mutually exclusive conclusions here.
+# DECIDE: how "should" is read (as "must", or UNSUPPORTED)
+
+axioms = [
+    "forall x. (value(x) >= 0)",
+    "forall x. (termMonths(x) >= 0)",
+    "forall x. (offersReceived(x) >= 0)",
+    "forall x. (technicalWeightPercent(x) >= 0 & technicalWeightPercent(x) <= 100)",
+    "forall x. (Goods(x) | Services(x) | Works(x))",   # every purchase is at least one of these
+    "forall x. (!MainlyServices(x) | Services(x))",    # mainly services implies services
+]
+
+[functions]      # Contract -> number
+value = "total value of the purchase over the whole contract term, including all extensions, in the currency of the document (EUR or USD, not converted)"   # [U][N]
+termMonths = "contract term in months, including extensions"                                    # [N][C]
+offersReceived = "number of valid offers received for this purchase"                            # [U] "at least three offers"
+technicalWeightPercent = "weight of the technical part in the evaluation of offers, in percent (0 to 100)"   # [U] "70 percent"
+
+[predicates]     # Contract -> bool, premises only
+# what is bought
+Goods = "the purchase includes goods"                                                           # [U][N]
+Services = "the purchase includes services"                                                     # [U]
+Works = "the purchase includes construction or other works"                                     # [U]
+MainlyServices = "services make up the larger part of the contract value"                       # [U] combined requirements
+Complex = "the requirement is complex: highly technical, or new to the organization"            # [U]
+RecurringNeed = "the same goods, services or works will be needed again or regularly"           # [U] repetitive basis
+# how it is bought
+UnderFrameworkAgreement = "the purchase is an order under an existing framework agreement (long-term agreement)"   # [N][U]
+HigherLimitApproved = "the buying unit has formal approval for a higher small-purchase limit"   # [U] "$15,000 if approved"
+# grounds for buying without competition
+SingleSupplier = "only one supplier can deliver the goods, services or works (monopoly)"        # [U]
+PricesFixedByLaw = "the prices are fixed by law"                                                # [U]
+Proprietary = "a proprietary product or service is needed and no equivalent would meet the requirement"   # [U]
+Standardization = "the purchase must match existing equipment, systems or technology"           # [U]
+JointProcurement = "the purchase is made together with, or through, another organization"       # [U] UN cooperation
+PropertyLease = "the purchase or lease of real estate"                                          # [U][C]
+Emergency = "a genuine emergency: a sudden event that threatens lives, safety or major property, not caused by poor planning"   # [U]
+NotComparable = "the goods or services are so new that offers cannot be compared objectively"   # [U]
+# contract terms
+AutoRenewal = "the contract renews automatically"                                               # [C][N]
+PersonalData = "the supplier processes personal data"                                           # [N][C]
+ForeignLaw = "the contract is governed by foreign law or names a foreign court"                 # [N][C]
+ITAccess = "the supplier connects to the company network or stores company data"                # [C]
+StandardTemplate = "the contract uses an approved standard template without changes"            # [C]
+
+[conclusions]    # Contract -> bool, right side of a rule only
+# procurement method (which procedure must be used). PublicTender says THAT the
+# competition is open; InvitationToBid / RequestForProposal say WHICH form. Both can hold.
+SmallPurchase = "the simplified small-purchase procedure (micro-purchasing) must be used: a few prices are compared, no written quotations"   # [U][N]
+RequestForQuotation = "a request for quotation is required: written quotations from several suppliers"   # [U][N]
+InvitationToBid = "an invitation to bid is required: suppliers bid a price against exact specifications"   # [U]
+RequestForProposal = "a request for proposals is required: technical and financial proposals, judged on quality and price"   # [U]
+PublicTender = "an open competition with public advertisement is required (in whatever form)"   # [U][N]
+DirectContractingAllowed = "the contract may be awarded directly to one supplier without competition"   # [U]
+UseFrameworkAgreement = "a framework agreement (long-term agreement) must be considered for this need"   # [U]
+# reviews, approvals, records
+LegalReview = "the legal department must review the contract before it is signed"              # [C][N]
+BoardApproval = "the management board (top management) must approve the purchase"              # [N]
+CommitteeReview = "a procurement review committee must review the case before the contract is awarded"   # [U]
+ProcurementHeadApproval = "the head of procurement (e.g. the chief procurement officer) must approve in advance"   # [U]
+ITApproval = "the IT department must approve the purchase"                                     # [C]
+ReportToFinance = "the purchase must be reported to the finance department"                    # [N]
+WrittenJustification = "a written justification must be recorded in the procurement file"      # [U]

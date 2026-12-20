@@ -1,0 +1,13 @@
+TODO (stage a, together): replace this whole file with the final policy text.
+
+- English prose: the procurement policy of the fictional company
+  "Nordwind Logistik GmbH" (procurement methods, reviews, approvals).
+- Rules (thresholds, methods, review criteria) mixed with sentences that are not rules.
+- The text is split into sections at its headings; each section goes to the LLM
+  as one unit, so keep everything a rule needs inside its section.
+- DECIDE: how headings are marked (e.g. a line starting with #, as in
+  data/example_procurement.txt).
+- knowledge/vocabulary.toml (one vocabulary for the procurement domain) must
+  cover this text; add symbols only for concepts the text really needs.
+- Suggestion: include at least one conflict, one dead rule and one sentence the
+  vocabulary cannot express, so the demo shows every check.

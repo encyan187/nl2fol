@@ -1,0 +1,4 @@
+{
+  "_note": "MAYBE, see nl2fol/extras/evaluate.py. Expected items per section of data/input.txt, written by hand BEFORE looking at any LLM output. DECIDE: format.",
+  "sections": []
+}

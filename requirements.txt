@@ -1,0 +1,8 @@
+# Owner: Person C
+# DECIDE: pin exact versions (helps reproducibility and the Docker build)
+openai
+lark
+z3-solver
+python-dotenv
+pytest
+# pydantic   # DECIDE: only if Item (nl2fol/llm/models.py) becomes a Pydantic model
