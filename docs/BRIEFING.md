@@ -105,11 +105,14 @@ Vocabulary rules: one concept, one symbol (no overlapping meanings); the
 meaning is the definition, the name only a label; thresholds stay numbers
 (value(x) > 100000, never a predicate like LargeContract); conclusions are
 obligations, and a permission ends in Allowed (DirectContractingAllowed).
-[TBD: agree on the draft: add, merge, rename, delete symbols]
+[TBD, proposed: accept the draft as it is, adjust it later if a text needs it]
 [TBD: value is in the currency of the document (EUR or USD, never
 converted), or one currency only]
 [TBD: numbers are Int or Real (Real recommended)]
-[TBD: how "should" is read: as "must", or UNSUPPORTED]
+[TBD, proposed: "should" is binding and counts as "must"; the UNDP text uses
+"should" for real rules. The formula loses the difference in strength, the
+stored quote keeps the wording. If the vocabulary cannot express the
+sentence, it is UNSUPPORTED like any other rule]
 [TBD: the procurement methods exclude each other, but the Z3 checks only
 compare rules with the same conclusion, so two rules that require different
 methods for one purchase go unnoticed. Possible extension: a list of
@@ -129,9 +132,11 @@ GRAMMAR (rules and axioms; the variable is always x; whitespace is ignored)
 Precedence: ! binds tightest, then &, then |. No -> inside a premise, no
 nested quantifiers. Anything else is rejected with an error message the LLM
 can act on.
-[TBD: decimals in NUMBER]
-[TBD: comparing two functions, e.g. value(x) > budget(x)]
-[TBD: a number on the left side, e.g. 50000 < value(x)]
+[TBD, proposed: whole numbers only, no decimals]
+[TBD, proposed: no comparing of two functions, e.g. value(x) > budget(x); no
+rule needs it so far]
+[TBD, proposed: the number is always on the right, so 50000 < value(x) is
+rejected]
 
 LLM OUTPUT (per section)
 JSON: {"items": [...]}, each item has:

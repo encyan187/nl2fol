@@ -9,7 +9,8 @@ DECIDE: final wording
 DECIDE: number of few-shot examples (they should cover a rule, a negated rule,
         a sentence that is not a rule, and an UNSUPPORTED sentence)
 DECIDE: how exceptions ("... are exempt") are handled; this changes the instructions
-DECIDE: how "should" is read: as "must", or UNSUPPORTED (see knowledge/vocabulary.toml)
+DECIDE: how "should" is read. Proposed: binding, it counts as "must"; the wording
+        below already says so
 -->
 
 # Task
@@ -27,12 +28,12 @@ Draft wording (TODO: final wording):
 - One concept, one symbol: always use the same symbol for the same concept, in every rule and every section, even when the text uses different words for it ("micro-purchase" and "small purchase" are both SmallPurchase). Never use two different symbols for the same idea.
 - Choose a symbol by its meaning, not by its name: the meaning is the definition.
 - Thresholds are numbers: write value(x) > 100000, never a predicate for "large contract".
-- Conclusions are obligations ("must"). A conclusion ending in Allowed is a permission ("may").
+- Conclusions are obligations ("must"). "Should" is binding too: treat it exactly like "must". A conclusion ending in Allowed is a permission ("may").
 - Do not drop details: if a sentence contains a condition or an obligation that no symbol covers, mark the whole sentence UNSUPPORTED instead of translating only part of it.
 
 # Rule format
 
-TODO: the rule shape, the allowed syntax, a few valid formulas. Only symbols from the vocabulary. Numbers as plain numbers (50,000 EUR → 50000).
+TODO: the rule shape, the allowed syntax, a few valid formulas. Only symbols from the vocabulary. Numbers as plain whole numbers (50,000 EUR → 50000), always on the right side of a comparison.
 
 # Output format
 
