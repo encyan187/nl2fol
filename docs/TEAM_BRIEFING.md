@@ -113,6 +113,26 @@ Shared, changed only together: `config.py`, `knowledge/vocabulary.toml`, `data/i
 
 **At the end (together):** full run on `data/input.txt` (also in Docker), check every formula against its quote by hand, write the README walkthrough, prepare the live demo.
 
+### What to look out for
+
+**A (logic):**
+
+- **Build `parse_rule` and `check_vocabulary` first.** The retry loop in `llm/` calls both. Finn tests with stand-ins until they exist, so keep their names, parameters and return types as in the stubs.
+- **Keep the grammar small** (proposed, see section 9): whole numbers only, the number always on the right, no comparing of two functions. Reject everything else. The checks don't know units, so a looser grammar would accept nonsense like `value(x) > termMonths(x)`.
+- **Your error messages go back to the LLM**, so say how to fix the mistake. A likely one is a thousands separator: for `7,500`, say "write numbers without separators: 7500".
+
+**C (pipeline and delivery):**
+
+- **Always show the quote next to the formula**, also for dead rules and for both rules of a conflict, not only their ids. "Should" and "must" give the same formula (proposed, see section 9), so only the quote shows the difference.
+- **You don't have to wait for the LLM part.** Start with hand-made `SectionResult` objects. Once `translate_section` works, pass a fake LLM to `run_pipeline` instead of `client.call_llm`: `fake_llm([answer1, answer2])` returns the prepared answers in order, one per section plus one per retry.
+- **Settle the heading format before writing `segment.py`.** It is still open (section 9) and decides what the LLM sees.
+
+**Everyone:**
+
+- **Two shared fixtures are ready in `tests/conftest.py`:** `sample_vocabulary` and `fake_llm`. Use them as parameters of a test; no import needed. Tests don't use `knowledge/vocabulary.toml` or the policy texts in `data/`, because those change.
+- **Passing tests mean the code works, not that the translations are right.** That needs real runs, checked by hand or against the gold set.
+- **Don't use `git add .`** Editors create folders such as `.idea/` that don't belong in the repository. Add the files you changed by name.
+
 ## 7. Setup
 
 Python 3.11 or newer (we use `tomllib` and `StrEnum`).
@@ -137,12 +157,13 @@ python -m nl2fol data/input.txt  # works once the code is implemented
 
 **Decide together (first meeting):**
 
-- **Vocabulary:** agree on the draft in `vocabulary.toml` (add, merge, rename, delete symbols); the currency of `value`; whether "should" counts as "must".
+- **Vocabulary:** the draft in `vocabulary.toml`. *Proposed: accept it as it is and adjust it later if a text needs it.* Still open: the currency of `value`.
+- **"should":** *Proposed: binding, counts as "must"*, because the UNDP text uses "should" for real rules. The formula loses the difference in strength; the stored quote keeps the wording.
 - **Input text:** the final policy text. `data/example_procurement.txt` is a shorter sample to start from; the draft vocabulary covers it.
 - **Methods exclude each other:** Z3 only compares rules with the same conclusion, so two rules that require different methods for one purchase go unnoticed. Add a list of mutually exclusive conclusions?
 - **Exceptions:** "Framework agreements are exempt" is reported as a conflict with "contracts above 50,000 EUR must be reviewed". Accept that, or fold exceptions into the main rule?
 - **Numbers:** Int or Real (Real suggested)?
-- **Grammar details:** decimals; comparing two functions (`value(x) > budget(x)`); a number on the left side.
+- **Grammar details:** *Proposed: whole numbers only, the number always on the right (`value(x) > 50000`), and no comparing of two functions (`value(x) > budget(x)`), because no rule needs it so far.*
 - **Input format:** how headings are marked (e.g. a line starting with `#`, as in the example text) and whether sub-headings also start a new section. Headings decide how the text is split.
 - **Output:** one JSON file or two; output folder; commit the output or not?
 - **LLM:** provider and model; one shared API key or one each?

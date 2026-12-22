@@ -26,14 +26,15 @@
 # - thresholds stay numbers: value(x) > 100000, never a predicate like "LargeContract"
 # - conclusions are obligations ("must"); a permission ("may") ends in Allowed
 #
-# DECIDE: agree on this list (add, merge, rename, delete)
+# DECIDE: agree on this list. Proposed: accept it as it is, adjust it later if a
+#         text needs it
 # DECIDE: value is in the currency of the document (EUR or USD), never converted.
 #         OK, or one currency only?
 # DECIDE: the procurement methods exclude each other (one method per purchase),
 #         but the Z3 checks only compare rules with the SAME conclusion, so two
 #         rules that require different methods for one purchase go unnoticed.
 #         Possible extension: a list of mutually exclusive conclusions here.
-# DECIDE: how "should" is read (as "must", or UNSUPPORTED)
+# DECIDE: how "should" is read. Proposed: binding, it counts as "must"
 
 axioms = [
     "forall x. (value(x) >= 0)",

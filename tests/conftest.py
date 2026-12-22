@@ -8,23 +8,45 @@ Owner: shared
 
 import pytest
 
+from nl2fol.logic.models import Vocabulary
+
 
 @pytest.fixture
 def sample_vocabulary():
-    """A small logic.models.Vocabulary for all tests.
-
-    TODO: functions value, remainingMonths; predicate AutoRenewal;
-    conclusions MustReview, DataError; axiom "forall x. (value(x) >= 0)".
-    """
-    pass
+    """A small logic.models.Vocabulary for all tests."""
+    return Vocabulary(
+        functions={
+            "value": "contract value in EUR",
+            "remainingMonths": "remaining contract term in months",
+        },
+        predicates={"AutoRenewal": "the contract renews automatically"},
+        conclusions={
+            "MustReview": "the contract must be reviewed",
+            "DataError": "the contract data is wrong",
+        },
+        axioms=["forall x. (value(x) >= 0)"],
+    )
 
 
 @pytest.fixture
 def fake_llm():
     """A factory for fake LLM calls (same type as llm/models.LlmCall).
 
-    TODO: return a function make(answers: list[str]) that returns a fake call.
-    The fake returns the scripted answers one by one and records the messages it
-    received, so tests can check what was sent back on a retry.
+    make(answers) returns a fake call. It returns the prepared answers one by one
+    and records the messages of every call in call.requests, so tests can check
+    what was sent back on a retry.
     """
-    pass
+
+    def make(answers):
+        def call(messages):
+            number = len(call.requests)
+            assert number < len(answers), (
+                f"unexpected LLM call number {number + 1}: only {len(answers)} answers prepared"
+            )
+            call.requests.append(list(messages))  # a copy: the retry loop extends the same list
+            return answers[number]
+
+        call.requests = []
+        return call
+
+    return make
