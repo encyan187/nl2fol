@@ -175,7 +175,7 @@ python -m nl2fol data/input.txt  # works once the code is implemented
 **The owner decides:**
 
 - **A:** Z3 timeout.
-- **B:** Pydantic or dataclass for `Item`; JSON mode of the API; retry counts; prompt wording and number of examples.
+- **B:** JSON mode of the API; retry counts; prompt wording and number of examples.
 - **C:** pinned package versions; Docker volumes for input, output and the LLM cache; run info (input file, model) in the JSON.
 
 ## 10. What the course grades and where we cover it

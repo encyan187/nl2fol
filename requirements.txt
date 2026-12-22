@@ -5,4 +5,3 @@ lark
 z3-solver
 python-dotenv
 pytest
-# pydantic   # DECIDE: only if Item (nl2fol/llm/models.py) becomes a Pydantic model

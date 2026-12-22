@@ -146,7 +146,8 @@ JSON: {"items": [...]}, each item has:
   reason   UNSUPPORTED only
 Sentences that are not rules are left out. A section without rules returns
 an empty list.
-[TBD: Pydantic model or plain dict checks]
+Decided: Item is a dataclass, not a Pydantic model; llm/validate.py checks the
+fields.
 
 VALIDATION AND RETRY
 - Checks, in order: valid JSON and item fields; formula parses; rule shape;
@@ -242,7 +243,6 @@ extras (only exception, if built: pipeline/cli.py calls apply_rules.py).
   .dockerignore          at least .env
   .env.example, .gitignore (.env, .cache/)
   requirements.txt       openai, lark, z3-solver, python-dotenv, pytest
-                         (+ pydantic if chosen)
   pytest.ini             lets the tests import nl2fol (pythonpath = .)
 [TBD: provider and model, e.g. OpenRouter]
 [TBD: how graders can run it without our API key (e.g. ship the LLM cache of
