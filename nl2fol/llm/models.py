@@ -1,15 +1,14 @@
 """
 llm/models.py: data classes of the llm package. Only data, no logic.
 
-Owner: Person B
+Owner: Finn
 
 Where each class is created:
-    ItemType, Item     llm/validate.py (one entry of the LLM answer)
-    SectionResult      llm/translate.py (used by pipeline/)
-    LlmCall            the type of llm/client.call_llm; tests pass a fake of the same type
+    ItemType, Item  -->    llm/validate.py (to validate the Item type the LLM returns)
 
-Open decisions:
-    DECIDE: Pydantic for Item (validation messages for free) or a dataclass
+    SectionResult   -->    llm/translate.py (used by pipeline/)
+
+    LlmCall            the type of llm/client.call_llm
 """
 
 from dataclasses import dataclass, field
@@ -19,12 +18,10 @@ from typing import Callable
 from nl2fol.logic.models import Rule
 
 LlmCall = Callable[[list[dict]], str]
-"""Any function that takes chat messages and returns the answer text:
-llm/client.call_llm in a real run, a fake in tests."""
 
 
 class ItemType(StrEnum):
-    """Kinds of items the LLM may return."""
+    "Kinds of items the LLM may return."
 
     RULE = "RULE"
     UNSUPPORTED = "UNSUPPORTED"
@@ -32,17 +29,17 @@ class ItemType(StrEnum):
 
 @dataclass
 class Item:
-    """One entry of the LLM answer for a section."""
+    "One entry of the LLM answer for a section."
 
     type: ItemType
-    quote: str                   # verbatim text from the section
+    quote: str                   # text from the section
     formula: str | None = None   # RULE only
     reason: str | None = None    # UNSUPPORTED only: why the vocabulary cannot express it
 
 
 @dataclass
 class SectionResult:
-    """Result of translating one section."""
+    "Result of translating one section."
 
     number: int                                            # starting at 1
     text: str                                              # incl. its heading
