@@ -30,7 +30,7 @@ STRAIGHT_CHARACTERS = str.maketrans({
 
 
 def parse_response(answer):
-    "Read the answer as JSON {items: [...]}. Return (items, errors)"
+    "Read the answer as JSON {items: [...]}. Return found items and errors."
 
     try:
         data = json.loads(remove_code_fence(answer))
