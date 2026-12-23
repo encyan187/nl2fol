@@ -36,8 +36,21 @@ Prints every rule, the unsupported passages, failed sections, dead rules, confli
 ## 4. Scope
 
 - **Required:** the pipeline, the CLI, tests, README, Docker (5 points deducted without it).
-- **Optional, only if we agree:** apply the rules to example contracts (`extras/apply_rules.py`); maybe a gold-set evaluation (`extras/evaluate.py`).
-- **Not in scope:** web UI, PDF input, extra CLI options.
+- **Optional, only if we agree:**
+  - apply the rules to example contracts (`extras/apply_rules.py`)
+  - maybe a gold-set evaluation (`extras/evaluate.py`)
+  - *proposed:* run the pipeline on the procurement policy of a real organization (see below)
+  - *proposed:* a reader that turns a `.docx` and/or PDF file into a text file (`extras/read_document.py`, no stub yet)
+- **Not in scope:** web UI, extra CLI options.
+
+**Order:** first we get the whole pipeline working with our own `data/input.txt`. After that, if there is time left, we do the two proposed things.
+
+**Real policy (proposed).** It shows that the tool also works on a text we didn't write ourselves. We copy the text into a `.txt` file and mark the headings by hand, so this works without the reader. Two candidates:
+
+- [Homes England](https://www.gov.uk/government/publications/procurement-at-homes-england/homes-england-procurement-policy-accessible-version) (UK government agency, about 2,000 words): may go into our repository, because it is under the Open Government Licence. We have to name the source.
+- [Northumbrian Water](https://www.nwg.co.uk/globalassets/corporate/supply-chain-pdfs/procurement-policy-apr-22.pdf) (a real company, PDF, 14 pages): we found no license, so use it only locally and don't commit it.
+
+**Reader (proposed).** Most real policies we found are PDFs or web pages, not Word files. `.docx` is easy to read (a small trial worked without an extra library), but the tables need checking. PDF needs an extra library, and its headings have to be marked by hand.
 
 ## 5. Project structure
 
@@ -169,7 +182,7 @@ python -m nl2fol data/input.txt  # works once the code is implemented
 - **LLM:** provider and model; one shared API key or one each?
 - **Graders:** how they can run it without our API key (e.g. ship the LLM cache of the final run, or say they need their own key). The tests run without a key either way. Note: Docker starts with an empty cache unless we mount or copy it (see `Dockerfile`).
 - **Interface:** also an interactive mode (type one sentence, see its formula)?
-- **Optional extras:** build the contract step? The gold set?
+- **Optional extras:** build the contract step? The gold set? If there is time left once the pipeline works with our own input text: a run on a real policy? A `.docx` and/or PDF reader, and who writes it? (See section 4.)
 - **Tools:** where the Git repository lives; one code formatter for everyone (e.g. ruff)?
 
 **The owner decides:**

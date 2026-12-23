@@ -18,10 +18,13 @@ first-order logic (FOL), parses and validates the formulas, checks them with
 the Z3 solver, and writes the rules and a report to JSON.
 
 SCOPE: RAW ESSENTIALS ONLY
-No web UI, XML export, PDF handling, extra CLI options or extra abstractions.
+No web UI, XML export, extra CLI options or extra abstractions. The pipeline
+reads plain text only.
 Docker is required (see STRUCTURE, stage d). Applying rules to contracts and a
 gold-set evaluation are listed under OPTIONAL, LATER: their stub files exist
-and are marked as optional; do not implement them without my go-ahead.
+and are marked as optional; do not implement them without my go-ahead. The
+same goes for the two proposals there (a real policy as input, a .docx/PDF
+reader), which have no stubs yet.
 
 DOMAIN AND INPUT
 Procurement policies: which procurement method applies to a purchase, and
@@ -221,6 +224,7 @@ extras (only exception, if built: pipeline/cli.py calls apply_rules.py).
       report.py          printed summary + JSON output
       cli.py             the CLI (see USER INTERFACE)
     extras/              OPTIONAL: apply_rules.py, evaluate.py
+                         (proposed, no stub yet: read_document.py)
   knowledge/             the knowledge base (design decision 2)
     vocabulary.toml      symbols with meanings; axioms
     prompt.md            system prompt + few-shot examples
@@ -293,6 +297,18 @@ OPTIONAL, LATER (only after my go-ahead; stubs: nl2fol/extras/apply_rules.py
   data/example_procurement.txt and report how many sentences end up
   UNSUPPORTED in each (how general is the domain vocabulary?). Needs no new
   module: the counts come from the report.
+The two proposals below come last: first the whole pipeline works with our own
+data/input.txt, then we do them if there is time left.
+- Real policy as input [proposed]: run the pipeline on the procurement policy
+  of a real organization, copied into a .txt file by hand with its headings
+  marked. Needs no new module. Commit such a text only if its license allows
+  it; otherwise keep it local.
+- .docx and/or PDF reader [proposed]: nl2fol/extras/read_document.py turns a
+  .docx or PDF file into a .txt file with marked headings. We check that file
+  by hand (tables, headings) before the run, so the pipeline itself still
+  reads plain text only.
+  [TBD: .docx, PDF or both. A small trial read .docx with the standard
+  library only; PDF needs an extra library and has no marked headings]
 
 WORKING RULES
 - Never invent results. If something is unclear, ask or say so.
