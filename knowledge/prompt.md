@@ -17,6 +17,13 @@ DECIDE: how "should" is read. Proposed: binding, it counts as "must"; the wordin
 
 TODO: explain the task: read one section of a procurement policy, find the sentences that are rules, translate each into first-order logic. The whole section is context (e.g. "The same applies to ...", or a term defined earlier in the section), but each quote is the sentence that states the rule.
 
+# What counts as a rule
+
+Draft wording (TODO: final wording):
+- A rule says what must, should, may, must not or need not be done for a purchase or contract. It can also say so without such a word: "Suppliers that store company data need the approval of the IT department."
+- Not a rule: descriptions, definitions, explanations, background information and contact details, e.g. "The IT department has twelve employees." Leave these sentences out completely. Do not mark them UNSUPPORTED.
+- UNSUPPORTED is only for sentences that are rules but cannot be expressed with the vocabulary.
+
 # Vocabulary
 
 {vocabulary}
@@ -41,7 +48,8 @@ TODO: JSON only, exactly this shape:
 {"items": [{"type": "RULE", "quote": "...", "formula": "..."}, {"type": "UNSUPPORTED", "quote": "...", "reason": "..."}]}
 - the quote is copied verbatim from the section
 - sentences that are not rules are left out; no rules → {"items": []}
-- a sentence that cannot be expressed with the vocabulary → UNSUPPORTED; never invent symbols
+- a rule that cannot be expressed with the vocabulary → UNSUPPORTED; never invent symbols
+- the reason names the missing concept in a few words, e.g. "no symbol for warranty period"
 
 # Examples
 
