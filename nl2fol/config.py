@@ -26,3 +26,4 @@ Z3_TIMEOUT_MS = 5000     # DECIDE: final value; per Z3 check (logic/solver.py)
 ENV_API_KEY = "LLM_API_KEY"
 ENV_BASE_URL = "LLM_BASE_URL"
 ENV_MODEL = "LLM_MODEL"
+ENV_CACHE = "LLM_CACHE"    # "on" or "off"; "on" if it is missing
