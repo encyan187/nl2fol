@@ -1,25 +1,25 @@
 """
-llm/prompting.py: build the messages sent to the LLM.
+Build the messages sent to the LLM.
 
-Owner: Person B · Stage (c)
+Owner: Finn
 
-The prompt text itself (instructions + few-shot examples) lives in knowledge/prompt.md.
+The prompt text itself (instructions + few-shot examples) is in knowledge/prompt.md.
 """
 
 from pathlib import Path
-
 from nl2fol.logic.models import Vocabulary
 
 
-def load_prompt(path: Path) -> str:
+def load_prompt(path):
     """Read prompt.md.
 
     TODO: remove the comment block at the top (notes for us, not for the LLM).
     """
+
     pass
 
 
-def vocabulary_text(vocabulary: Vocabulary) -> str:
+def vocabulary_text(vocabulary):
     """Write the vocabulary as text for the prompt.
 
     TODO: one line per symbol (name, kind, meaning), grouped as functions,
@@ -28,7 +28,7 @@ def vocabulary_text(vocabulary: Vocabulary) -> str:
     pass
 
 
-def build_messages(section: str, vocabulary: Vocabulary, prompt: str) -> list[dict]:
+def build_messages(section, vocabulary, prompt):
     """Chat messages for the first attempt on one section.
 
     TODO:
@@ -39,7 +39,7 @@ def build_messages(section: str, vocabulary: Vocabulary, prompt: str) -> list[di
     pass
 
 
-def retry_message(errors: list[str]) -> dict:
+def retry_message(errors):
     """The user message sent after a failed attempt.
 
     TODO: list all errors of the attempt and remind the LLM: if a sentence cannot

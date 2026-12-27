@@ -1,7 +1,7 @@
 """
 llm/translate.py: translate one section, retrying with error messages.
 
-Owner: Person B · Stage (c)
+Owner: Finn
 
 Flow: build_messages → llm_call → parse_response + validate_items
       → errors? send them back and call again (at most config.MAX_RETRIES retries)
@@ -14,8 +14,7 @@ from nl2fol.llm.models import Item, LlmCall, SectionResult
 from nl2fol.logic.models import Rule, Vocabulary
 
 
-def translate_section(number: int, section: str, vocabulary: Vocabulary,
-                      prompt: str, llm_call: LlmCall) -> SectionResult:
+def translate_section(number, section, vocabulary, prompt, llm_call):
     """Translate one section (including its heading).
 
     TODO:
@@ -30,7 +29,7 @@ def translate_section(number: int, section: str, vocabulary: Vocabulary,
     pass
 
 
-def build_rules(items: list[Item], number: int) -> list[Rule]:
+def build_rules(items, number):
     """Turn the accepted RULE items of section `number` into Rule objects.
 
     TODO: ids "S<number>-<k>" (e.g. S3-1); parsed with parser.parse_rule.

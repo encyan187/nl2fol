@@ -1,7 +1,7 @@
 """
-llm/errors.py: exceptions raised by the llm package.
+Exceptions raised when required setting is missing, e.g. the API key in .env.
 
-Owner: Person B
+Owner: Finn
 """
 
 
