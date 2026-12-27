@@ -1,7 +1,7 @@
 """
 pipeline/run.py: run all steps on one input text. No printing, no files.
 
-Owner: Person C · Stage (d)
+Owner: Simon · Stage (d)
 
 Kept free of input/output so tests and extras/evaluate.py can call it directly.
 """

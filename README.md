@@ -1,6 +1,6 @@
 # NL → FOL: procurement policy rules in first-order logic
 
-> Stub: headings only. Written in stage (d). Owner: Person C.
+> Stub: headings only. Written in stage (d). Owner: Simon.
 > The course requires instructions for running and testing, and a documented walkthrough/demo.
 
 ## What it does

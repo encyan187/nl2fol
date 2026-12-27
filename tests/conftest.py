@@ -24,6 +24,9 @@ def sample_vocabulary():
             "MustReview": "the contract must be reviewed",
             "DataError": "the contract data is wrong",
         },
+        numeric_conclusions={
+            "quotationsRequired": "number of suppliers that must be asked for a quotation",
+        },
         axioms=["forall x. (value(x) >= 0)"],
     )
 

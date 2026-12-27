@@ -1,15 +1,15 @@
 """
 logic/models.py: data classes of the logic package. Only data, no logic.
 
-Owner: Person A
+Owner: Max
 
-Vocabulary and Rule are also used by llm/ and pipeline/ (imports only go
-logic ← llm ← pipeline), so tell the others before changing them.
+llm/ and pipeline/ use these classes too (imports only go logic ← llm ← pipeline),
+so tell the others before changing them.
 
 Where each class is created:
     Vocabulary             logic/vocabulary.py (from knowledge/vocabulary.toml)
     ParsedRule             logic/parser.py
-    Rule                   llm/translate.py (B creates rules; the class lives here
+    Rule                   llm/translate.py (Finn creates rules; the class lives here
                            because a rule is a logic concept)
     Conflict, CheckResult  logic/solver.py
 """
@@ -23,19 +23,26 @@ from lark import Tree
 class Vocabulary:
     """The fixed vocabulary. Every symbol takes one Contract."""
 
-    functions: dict[str, str]    # name -> meaning; Contract -> number, e.g. value
-    predicates: dict[str, str]   # name -> meaning; Contract -> bool, premises only
-    conclusions: dict[str, str]  # name -> meaning; Contract -> bool, right side only
-    axioms: list[str]            # e.g. "forall x. (value(x) >= 0)"
+    functions: dict[str, str]            # name -> meaning; Contract -> number, premises only
+    predicates: dict[str, str]           # name -> meaning; Contract -> bool, premises only
+    conclusions: dict[str, str]          # name -> meaning; Contract -> bool, right side only
+    numeric_conclusions: dict[str, str]  # name -> meaning; Contract -> number, right side only
+    axioms: list[str]                    # e.g. "forall x. (value(x) >= 0)"
 
 
 @dataclass
 class ParsedRule:
-    """A rule split into its parts."""
+    """A rule split into its parts.
 
-    premise: Tree     # lark tree of the premise
-    conclusion: str   # name of the conclusion
-    negated: bool     # True for "-> !Conclusion(x)"
+    "-> !LegalReview(x)":            conclusion "LegalReview", negated True
+    "-> quotationsRequired(x) >= 3": conclusion "quotationsRequired", operator ">=", number 3
+    """
+
+    premise: Tree                # lark tree of the condition, also for `true`
+    conclusion: str              # name of the conclusion or numeric conclusion
+    negated: bool = False        # True for "-> !Conclusion(x)", never for a numeric conclusion
+    operator: str | None = None  # numeric conclusion only: < <= > >= ==
+    number: int | None = None    # numeric conclusion only
 
 
 @dataclass
@@ -51,11 +58,13 @@ class Rule:
 
 @dataclass
 class Conflict:
-    """Two rules with the same conclusion and opposite polarity that can both apply."""
+    """Two rules with the same conclusion symbol that can both apply, but whose
+    conclusions exclude each other: LegalReview(x) and !LegalReview(x), or
+    quotationsRequired(x) >= 3 and quotationsRequired(x) <= 2."""
 
-    positive_rule: str   # id of the rule with Conclusion(x)
-    negative_rule: str   # id of the rule with !Conclusion(x)
-    example: dict        # values from the Z3 model, e.g. {"value": 60000, "AutoRenewal": True}
+    rule_a: str     # id of the first rule
+    rule_b: str     # id of the second rule
+    example: dict   # values from the Z3 model, e.g. {"value": 60000, "AutoRenewal": True}
 
 
 @dataclass
@@ -64,4 +73,4 @@ class CheckResult:
 
     dead: list[str] = field(default_factory=list)            # rule ids
     conflicts: list[Conflict] = field(default_factory=list)
-    unknown: list[str] = field(default_factory=list)         # checks that timed out
+    unknown: list[str] = field(default_factory=list)         # timeouts, e.g. "conflict S1-1, S3-2"

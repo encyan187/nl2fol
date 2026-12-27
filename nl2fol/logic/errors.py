@@ -1,7 +1,7 @@
 """
 logic/errors.py: exceptions raised by the logic package.
 
-Owner: Person A
+Owner: Max
 """
 
 
@@ -14,8 +14,8 @@ class FolError(Exception):
 
 
 class VocabularyError(Exception):
-    """knowledge/vocabulary.toml is wrong (casing, duplicate name, bad axiom).
-    Raised by logic/vocabulary.py.
+    """knowledge/vocabulary.toml is wrong (missing section, wrong casing, duplicate or
+    reserved name, bad axiom). Raised by logic/vocabulary.py.
 
     This is our mistake, not the LLM's: pipeline/cli.py stops with a clear message.
     """

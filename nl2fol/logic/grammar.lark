@@ -1,18 +1,35 @@
 // logic/grammar.lark: the grammar for rules and axioms, loaded by logic/parser.py.
-// Owner: Person A · Stage (b)
+// Owner: Max · Stage (b)
 //
 // TODO: write it in lark syntax. Spec from docs/BRIEFING.md:
-//   rule     := "forall x." "(" premise "->" ["!"] CONCLUSION "(x)" ")"
-//   axiom    := "forall x." "(" premise ")"
-//   premise  := conj ("|" conj)*
-//   conj     := neg ("&" neg)*
-//   neg      := "!" neg | "(" premise ")" | atom
-//   atom     := PREDICATE "(x)" | FUNCTION "(x)" CMP NUMBER
-//   CMP      := "<" | "<=" | ">" | ">=" | "==" | "!="
-//   NUMBER   := ["-"] digits
+//   rule       := "forall x." "(" condition "->" conclusion ")"
+//   condition  := "true" | premise
+//   conclusion := ["!"] CONCLUSION "(x)"
+//               | NUMERIC_CONCLUSION "(x)" LIMIT NUMBER
+//   axiom      := "forall x." "(" premise ")"
+//   premise    := conj ("|" conj)*
+//   conj       := neg ("&" neg)*
+//   neg        := "!" neg | "(" premise ")" | atom
+//   atom       := PREDICATE "(x)" | FUNCTION "(x)" CMP NUMBER
+//   CMP        := "<" | "<=" | ">" | ">=" | "==" | "!="
+//   LIMIT      := "<" | "<=" | ">" | ">=" | "=="
+//   NUMBER     := ["-"] digits
 // Precedence: ! before & before |. The variable is always x. Whitespace is ignored.
-// Uppercase names = predicates and conclusions, lowercase names = functions.
+// Uppercase names = predicates and conclusions, lowercase names = functions and
+// numeric conclusions.
 //
-// DECIDE: decimals in NUMBER?
-// DECIDE: comparing two functions, e.g. value(x) > budget(x)?
-// DECIDE: a number on the left side, e.g. 50000 < value(x)?
+// In lark, write "forall x." as "forall" "x" "." and "(x)" as "(" "x" ")", otherwise
+// extra spaces are rejected.
+//
+// Two special kinds of rules:
+// - `true`: the whole condition of a rule that always applies, e.g.
+//     forall x. (true -> LegalReview(x))
+//   Not allowed inside a longer premise, in an axiom or as a conclusion.
+// - a number in the conclusion ("numeric conclusion"), e.g.
+//     forall x. (value(x) > 5000 -> quotationsRequired(x) >= 3)
+//   No "!" in front of it and no "!=".
+//
+// DECIDE: these are only proposed. Build it like this until we decide otherwise:
+// - whole numbers without separators: 7500.50 and 7,500 are rejected
+// - no comparing of two functions: value(x) > termMonths(x) is rejected
+// - the number is always on the right: 50000 < value(x) is rejected

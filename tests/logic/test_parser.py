@@ -1,5 +1,5 @@
 """
-Tests for logic/parser.py. Owner: Person A.
+Tests for logic/parser.py. Owner: Max.
 
 Each test is an outline: the docstring says what to check.
 TODO: implement the tests, then remove the skip line below.
@@ -36,9 +36,41 @@ def test_wrong_rule_shape_rejected():
     pass
 
 
+def test_function_and_predicate_mixed_up():
+    """'value(x)' without a number, or 'AutoRenewal(x) > 3', raises FolError."""
+    pass
+
+
 def test_axiom_parses():
     """'forall x. (value(x) >= 0)' parses with parse_axiom."""
     pass
 
 
-# DECIDE first, then add tests: decimals, comparing two functions, number on the left side.
+def test_true_condition_parses():
+    """'forall x. (true -> MustReview(x))' parses; operator and number are None."""
+    pass
+
+
+def test_true_only_as_whole_condition():
+    """'true & AutoRenewal(x) -> MustReview(x)', '-> true' and the axiom 'forall x. (true)'
+    raise FolError."""
+    pass
+
+
+def test_numeric_conclusion_parses():
+    """'AutoRenewal(x) -> quotationsRequired(x) >= 3' gives conclusion quotationsRequired,
+    operator '>=' and number 3; negated is False."""
+    pass
+
+
+def test_wrong_numeric_conclusion_rejected():
+    """'-> !quotationsRequired(x) >= 3', '-> quotationsRequired(x) != 3', a missing number and
+    '-> MustReview(x) >= 3' raise FolError."""
+    pass
+
+
+# DECIDE: only proposed, see grammar.lark.
+def test_forms_outside_the_grammar_rejected():
+    """'value(x) > 7,500', 'value(x) > 7500.50', 'value(x) > termMonths(x)' and
+    '50000 < value(x)' raise FolError."""
+    pass

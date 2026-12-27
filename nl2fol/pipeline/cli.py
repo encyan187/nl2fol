@@ -1,7 +1,7 @@
 """
 pipeline/cli.py: the command-line interface (the user interface of the project).
 
-Owner: Person C · Stage (d)
+Owner: Simon · Stage (d)
 
 Usage:  python -m nl2fol data/input.txt
 

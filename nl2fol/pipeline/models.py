@@ -1,7 +1,7 @@
 """
 pipeline/models.py: data classes of the pipeline package. Only data, no logic.
 
-Owner: Person C
+Owner: Simon
 """
 
 from dataclasses import dataclass

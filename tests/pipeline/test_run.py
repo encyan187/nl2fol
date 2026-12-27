@@ -1,6 +1,6 @@
 """
 Integration test for pipeline/run.py: all three packages working together.
-Owner: Person C.
+Owner: Simon.
 
 Uses sample_vocabulary and fake_llm (conftest.py), so the real API is never called.
 This is the test that shows our parts fit together before the real end-to-end run.

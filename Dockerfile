@@ -1,5 +1,5 @@
 # Dockerfile: REQUIRED by the course (5 points deducted without it).
-# Owner: Person C · Stage (d)
+# Owner: Simon · Stage (d)
 #
 # TODO:
 # - base image: Python 3.11 (slim)

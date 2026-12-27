@@ -1,14 +1,15 @@
 """
 pipeline/segment.py: split the input text into sections at its headings.
 
-Owner: Person C · Stage (d)
+Owner: Simon · Stage (d)
 
 A section is the unit the LLM sees (one translate call per section), so a list
 stays together with the sentence that introduces it.
 
 Open decisions:
-    DECIDE: how headings are marked in the input (e.g. a line starting with #,
-            as in data/example_procurement.txt)
+    DECIDE: how headings are recognized. data/example_procurement.txt marks them with #,
+            but real files do not: there a heading is a numbered line ("4.2 Exemptions")
+            or just a short line. Recognize these too, or add the # before the run?
     DECIDE: do sub-headings (e.g. ##) also start a new section, or only top-level ones?
 """
 

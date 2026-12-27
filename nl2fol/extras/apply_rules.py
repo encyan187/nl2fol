@@ -1,7 +1,7 @@
 """
 extras/apply_rules.py: OPTIONAL, to be done. Only after the team agrees.
 
-Owner: Person C · after stage (d)
+Owner: Simon · after stage (d)
 
 Applies the extracted rules to a few example contracts (data/contracts.json)
 and shows which conclusions each contract gets, e.g. "C-102: LegalReview (rule S3-1)".
