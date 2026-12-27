@@ -1,8 +1,8 @@
 """
-Tests for pipeline/segment.py. Owner: Person C.
+Tests for pipeline/segment.py. Owner: Simon.
 
 Each test is an outline: the docstring says what to check.
-DECIDE first: how headings are marked (see pipeline/segment.py).
+DECIDE first: how headings are recognized (see pipeline/segment.py).
 TODO: implement the tests, then remove the skip line below.
 """
 

@@ -1,5 +1,5 @@
 """
-Tests for logic/solver.py. Owner: Person A.
+Tests for logic/solver.py. Owner: Max.
 
 Hand-written formulas, no LLM involved.
 Each test is an outline: the docstring says what to check.
@@ -44,4 +44,30 @@ def test_different_conclusions_no_conflict():
 
 def test_dead_rules_skipped_in_conflict_check():
     """A dead rule is not part of any reported conflict."""
+    pass
+
+
+def test_rule_with_true_is_never_dead():
+    """'true -> MustReview(x)' is not reported as dead."""
+    pass
+
+
+def test_conflict_with_true():
+    """'true -> MustReview(x)' and 'value(x) <= 5000 -> !MustReview(x)' conflict."""
+    pass
+
+
+def test_numeric_conclusions_conflict():
+    """'value(x) > 5000 -> quotationsRequired(x) >= 3' and
+    'AutoRenewal(x) -> quotationsRequired(x) <= 2' conflict."""
+    pass
+
+
+def test_numeric_conclusions_that_fit_together():
+    """The same two rules with '>= 3' and '>= 5': no conflict."""
+    pass
+
+
+def test_numeric_conclusions_are_whole_numbers():
+    """The same two rules with '> 2' and '< 3' conflict: no whole number fits both."""
     pass

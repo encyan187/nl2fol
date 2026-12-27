@@ -1,7 +1,7 @@
 """
 extras/evaluate.py: MAYBE (optional). Gold-set evaluation.
 
-Owner: Person A (reuses logic/solver.py) · after stage (d)
+Owner: Max (reuses logic/solver.py) · after stage (d)
 
 Compares the pipeline output with data/gold.json, a hand-written list of the
 expected items per section. gold.json must be written BEFORE anyone looks
@@ -10,8 +10,9 @@ If built, its data classes (e.g. GoldItem) go into extras/models.py.
 
 Reports:
 - rules found, missed and extra (per section and in total)
-- formulas correct: same conclusion and polarity, premises equivalent under the
-  axioms (Z3: axioms & not(premise_gold <-> premise_out) is unsat)
+- formulas correct: same conclusion and polarity (numeric conclusions: same operator
+  and number), premises equivalent under the axioms
+  (Z3: axioms & not(premise_gold <-> premise_out) is unsat)
 - planted conflicts and dead rules found
 - retries needed and failed sections
 
@@ -40,7 +41,8 @@ def load_gold(path: Path) -> dict:
 def equivalent(rule_out: Rule, gold_formula: str, vocabulary: Vocabulary) -> str:
     """Compare one output rule with one gold formula. Returns "yes", "no" or "unknown".
 
-    TODO: same conclusion and polarity, and premises equivalent under the axioms (Z3).
+    TODO: same conclusion and polarity (numeric conclusions: same operator and number),
+    and premises equivalent under the axioms (Z3).
     """
     pass
 

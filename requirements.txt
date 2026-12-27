@@ -1,4 +1,4 @@
-# Owner: Person C
+# Owner: Simon
 # DECIDE: pin exact versions (helps reproducibility and the Docker build)
 openai
 lark

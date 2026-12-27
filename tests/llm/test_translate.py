@@ -1,5 +1,5 @@
 """
-Tests for the retry loop in llm/translate.py. Owner: Person B.
+Tests for the retry loop in llm/translate.py. Owner: Finn.
 
 The real API is NEVER called here: every test uses the fake_llm fixture (conftest.py).
 Each test is an outline: the docstring says what to check.

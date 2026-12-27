@@ -2,9 +2,9 @@
 nl2fol: natural language to first-order logic (CMKE group project).
 
 Packages (one owner each; each keeps its data classes in its own models.py):
-    logic/     vocabulary, grammar, parser, checks, Z3       Person A
-    llm/       API client, prompt, validation, retry loop   Person B
-    pipeline/  section split, run, report, CLI              Person C
+    logic/     vocabulary, grammar, parser, checks, Z3      Max
+    llm/       API client, prompt, validation, retry loop   Finn
+    pipeline/  section split, run, report, CLI              Simon
     extras/    optional: apply rules, gold-set evaluation
 
 Imports only go one way:   logic  ←  llm  ←  pipeline

@@ -1,5 +1,5 @@
 """
-Tests for logic/checks.py. Owner: Person A.
+Tests for logic/checks.py. Owner: Max.
 
 Each test is an outline: the docstring says what to check.
 TODO: implement the tests, then remove the skip line below.
@@ -11,7 +11,8 @@ pytestmark = pytest.mark.skip(reason="TODO: not implemented yet")
 
 
 def test_valid_rule_has_no_errors():
-    """A rule that only uses known symbols correctly gives an empty error list."""
+    """A rule that only uses known symbols correctly gives an empty error list, also with
+    the condition `true`."""
     pass
 
 
@@ -30,6 +31,16 @@ def test_predicate_as_conclusion_rejected():
     pass
 
 
-def test_function_and_predicate_mixed_up():
-    """'value(x)' as an atom, or 'AutoRenewal(x) > 3', gives an error."""
+def test_valid_numeric_conclusion_has_no_errors():
+    """'AutoRenewal(x) -> quotationsRequired(x) >= 3' gives an empty error list."""
+    pass
+
+
+def test_numeric_conclusion_in_premise_rejected():
+    """'quotationsRequired(x) >= 3 -> MustReview(x)' gives an error (rules must not chain)."""
+    pass
+
+
+def test_function_as_conclusion_rejected():
+    """'AutoRenewal(x) -> value(x) >= 3' gives an error: value is not a numeric conclusion."""
     pass

@@ -1,7 +1,7 @@
 """
 llm/validate.py: judge one LLM answer ("the LLM proposes, code decides").
 
-Owner: Person B · Stage (c)
+Owner: Finn
 
 Two steps, both used by llm/translate.py:
 1. parse_response: is the answer valid JSON with all fields?
@@ -17,7 +17,6 @@ import re
 from nl2fol.llm.models import Item, ItemType
 from nl2fol.logic import checks, parser
 from nl2fol.logic.errors import FolError
-from nl2fol.logic.models import Vocabulary
 
 CODE_FENCE = re.compile(r"```(?:json)?\s*(.*?)\s*```", re.DOTALL)
 

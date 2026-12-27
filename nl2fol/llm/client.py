@@ -1,65 +1,89 @@
 """
-llm/client.py: one call to an OpenAI-compatible chat API, with a disk cache.
+Send one request to the LLM and save its answer.
 
-Owner: Person B · Stage (b)
+Owner: Finn
 
-- openai SDK with a configurable base URL: any OpenAI-compatible provider works
-- temperature 0
-- HTTP 429 / 5xx are retried by the SDK itself (config.HTTP_MAX_RETRIES)
-- disk cache in config.CACHE_DIR: the same request is never sent twice. The cache,
-  not temperature 0, is what makes runs reproducible.
-- settings come from .env (names in config.py, see .env.example)
-- never called in tests: tests pass a fake LlmCall instead
-
-Open decisions:
-    DECIDE: provider and model
-    DECIDE: ask the API for JSON output (response_format), if the provider supports it?
+- We are using OpenRouter; model and key are set in .env (see .env.example).
+- Every answer is saved in config.CACHE_DIR. If the same request comes again, the
+  saved answer is used: same result, no cost, no key needed.
+- LLM_CACHE in .env: "on" uses saved answers, "off" always asks the LLM again, e.g.
+  to test the prompt. The new answer replaces the saved one.
+- No temperature is set: some models reject it.
 """
 
-from openai import OpenAI
+import hashlib
+import json
+import os
+from openai import OpenAI, OpenAIError
+from nl2fol import config
+from nl2fol.llm.errors import ConfigError, LlmError
 
 
-def call_llm(messages: list[dict]) -> str:
-    """Send one chat request and return the answer text. Has the type llm/models.LlmCall.
+def call_llm(messages):
+    "Return the LLM's answer as text. A saved answer is used if there is one."
 
-    messages: [{"role": "system" | "user" | "assistant", "content": "..."}, ...]
+    model = read_setting(config.ENV_MODEL)
+    path = cache_path(model, messages)
+    cache = os.getenv(config.ENV_CACHE, "on").lower()  # "on" if it is missing in .env
 
-    TODO:
-    - read the model name from the environment (config.ENV_MODEL)
-    - key = cache_key(model, messages); return load_cached(key) if there is an answer
-    - otherwise: make_client(), request with temperature 0, save_cached(key, answer)
-    """
-    pass
+    if cache != "off" and path.exists():
+        saved = json.loads(path.read_text(encoding="utf-8"))
+        return saved["answer"]
 
+    answer = send_request(model, messages)
 
-def make_client() -> OpenAI:
-    """Create the client from the settings in .env.
+    config.CACHE_DIR.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps({"answer": answer}), encoding="utf-8")
 
-    TODO: API key and base URL from the environment, max_retries=config.HTTP_MAX_RETRIES;
-    raise ConfigError (llm/errors.py) if the key or the model name is missing.
-    """
-    pass
+    return answer
 
 
-def cache_key(model: str, messages: list[dict]) -> str:
-    """Stable hash (e.g. sha256) of model + messages, used as the cache file name.
+def send_request(model, messages):
+    "Ask the LLM. This is the only place that uses the internet."
 
-    TODO: json.dumps(..., sort_keys=True) so equal requests give equal keys.
-    """
-    pass
+    client = OpenAI(
+        api_key=read_setting(config.ENV_API_KEY),
+        base_url=read_setting(config.ENV_BASE_URL),
+        max_retries=config.HTTP_MAX_RETRIES,
+    )
+
+    try:
+        response = client.chat.completions.create(model=model, messages=messages)
+    except OpenAIError as error:
+        raise LlmError(f"The call to {model} failed: {error}") from error
+
+    # if response is not the correct OpenAI object
+    if isinstance(response, str):
+        raise LlmError(f"no LLM found at this address. Check {config.ENV_BASE_URL} in .env")
+
+    # some providers report an error inside a normal response, without an answer
+    if not response.choices:
+        details = response.model_dump_json(exclude_none=True)
+        raise LlmError(f"{model} sent no answer: {details}")
+
+    answer = response.choices[0].message.content
+
+    if answer is None:
+        return ""
+
+    return answer
 
 
-def load_cached(key: str) -> str | None:
-    """Return the cached answer for key, or None.
+def read_setting(name):
+    "Read setting from .env (pipeline/cli.py loads the file at the start)."
 
-    TODO: read <CACHE_DIR>/<key>.json if it exists.
-    """
-    pass
+    value = os.getenv(name)
+
+    if not value:
+        raise ConfigError(f"{name} is missing. Set it in .env (see .env.example)")
+
+    return value
 
 
-def save_cached(key: str, answer: str) -> None:
-    """Store the answer for key.
+def cache_path(model, messages):
+    "The file for the saved answer. The same model and messages always give the same file."
 
-    TODO: write <CACHE_DIR>/<key>.json (create the folder if needed).
-    """
-    pass
+    request = json.dumps({"model": model, "messages": messages}, sort_keys=True)
+    name = hashlib.sha256(request.encode("utf-8")).hexdigest()
+
+    return config.CACHE_DIR / f"{name}.json"

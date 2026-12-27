@@ -1,7 +1,7 @@
 """
 logic/checks.py: check that a formula uses the vocabulary correctly.
 
-Owner: Person A · Stage (b)
+Owner: Max · Stage (b)
 
 Every error is a short sentence the LLM can act on (it is sent back on retry).
 """
@@ -11,11 +11,11 @@ from lark import Tree
 from nl2fol.logic.models import ParsedRule, Vocabulary
 
 
-def collect_symbols(tree: Tree) -> list[tuple[str, str]]:
-    """List every symbol in a premise tree together with how it is used.
+def collect_symbols(tree: Tree) -> list[str]:
+    """List the names of all symbols in a premise tree.
 
-    TODO: (name, "atom") for a predicate-style use like AutoRenewal(x),
-    (name, "function") for a use inside a comparison like value(x) > 5.
+    TODO: the names of predicates like AutoRenewal(x) and of functions in comparisons
+    like value(x) > 5. The condition `true` has no symbols.
     """
     pass
 
@@ -25,8 +25,10 @@ def check_symbols(tree: Tree, vocabulary: Vocabulary) -> list[str]:
 
     TODO:
     - unknown symbol: error that lists the allowed symbols
-    - a function used as an atom, or a predicate used in a comparison
-    - a conclusion inside a premise (not allowed: rules must not chain)
+    - a conclusion or numeric conclusion inside a premise (not allowed: rules must
+      not chain)
+    A function without a number or a predicate with one never gets here: the parser
+    rejects it.
     """
     pass
 
@@ -36,6 +38,8 @@ def check_vocabulary(parsed: ParsedRule, vocabulary: Vocabulary) -> list[str]:
 
     TODO:
     - check_symbols(parsed.premise, vocabulary)
-    - the right side must be a conclusion (not a predicate or an unknown name)
+    - without operator and number, the right side must be in vocabulary.conclusions,
+      with them in vocabulary.numeric_conclusions (not a predicate, a function or an
+      unknown name)
     """
     pass

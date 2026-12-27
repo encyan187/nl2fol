@@ -14,10 +14,11 @@
 # Format rules:
 # - one sort: Contract; x stands for one purchase and the contract that results from it
 # - every symbol takes one contract (x)
-# - functions lowercase, predicates and conclusions uppercase
+# - functions and numeric conclusions lowercase, predicates and conclusions uppercase
 # - every symbol has a one-line meaning (with unit); only the meaning text goes
 #   into the prompt (these # comments do not)
-# - predicates: premises only; conclusions: right side of a rule only
+# - functions and predicates: premises only; conclusions and numeric conclusions:
+#   right side of a rule only
 # - axioms use the rule grammar without "->", and only functions and predicates
 #
 # Vocabulary rules (so that Z3 can compare rules from different sections and texts):
@@ -34,7 +35,7 @@
 #         but the Z3 checks only compare rules with the SAME conclusion, so two
 #         rules that require different methods for one purchase go unnoticed.
 #         Possible extension: a list of mutually exclusive conclusions here.
-# DECIDE: how "should" is read. Proposed: binding, it counts as "must"
+# Decided: "should" is binding, it counts as "must"
 
 axioms = [
     "forall x. (value(x) >= 0)",
@@ -96,3 +97,9 @@ ProcurementHeadApproval = "the head of procurement (e.g. the chief procurement o
 ITApproval = "the IT department must approve the purchase"                                     # [C]
 ReportToFinance = "the purchase must be reported to the finance department"                    # [N]
 WrittenJustification = "a written justification must be recorded in the procurement file"      # [U]
+
+[numeric_conclusions]   # Contract -> number, right side of a rule only, e.g. quotationsRequired(x) >= 3
+# DECIDE: first symbols. Proposed:
+# quotationsRequired = "number of suppliers that must be asked for a written quotation"
+# pricesCompared = "number of prices that must be compared"
+# publicationDays = "number of days a tender must be public"
