@@ -1,18 +1,3 @@
-<!--
-knowledge/prompt.md: system prompt + few-shot examples for the LLM.
-Owner: Person B · Stage (c)
-
-This comment block is for us: nl2fol/llm/prompting.py removes it and puts the
-vocabulary in at the {vocabulary} placeholder.
-
-DECIDE: final wording
-DECIDE: number of few-shot examples (they should cover a rule, a negated rule,
-        a sentence that is not a rule, and an UNSUPPORTED sentence)
-DECIDE: how exceptions ("... are exempt") are handled; this changes the instructions
-DECIDE: how "should" is read. Proposed: binding, it counts as "must"; the wording
-        below already says so
--->
-
 # Task
 
 TODO: explain the task: read one section of a procurement policy, find the sentences that are rules, translate each into first-order logic. The whole section is context (e.g. "The same applies to ...", or a term defined earlier in the section), but each quote is the sentence that states the rule.

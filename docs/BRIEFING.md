@@ -208,11 +208,13 @@ extras (only exception, if built: pipeline/cli.py calls apply_rules.py).
       solver.py          Z3: dead rules, conflicts, unknown
     llm/                 talking to and judging the LLM
       models.py          ItemType, Item, SectionResult, LlmCall (type)
-      errors.py          ConfigError
-      client.py          one OpenAI-compatible call (openai SDK),
-                         temperature 0, disk cache in .cache/ keyed by a
-                         hash of model + messages; HTTP 429/5xx handled by
-                         the SDK's max_retries, no own code
+      errors.py          ConfigError, LlmError
+      client.py          one OpenAI-compatible call (openai SDK), no
+                         temperature set (some models reject it), disk
+                         cache in .cache/ keyed by a hash of model +
+                         messages (LLM_CACHE=off in .env: always ask
+                         again); HTTP 429/5xx handled by the SDK's
+                         max_retries, no own code
       prompting.py       build the messages from knowledge/prompt.md
       validate.py        JSON shape, formula, vocabulary and quote checks
       translate.py       retry loop per section; takes the LLM call as a

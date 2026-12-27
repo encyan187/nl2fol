@@ -100,7 +100,7 @@ pipeline/report.py       prints the summary, writes the JSON
 | `logic/models.py` | `Vocabulary` (symbols, meanings, axioms), `ParsedRule`, `Rule`, `Conflict`, `CheckResult` |
 | `logic/errors.py` | `FolError` (invalid formula → sent back to the LLM), `VocabularyError` (our vocabulary file is broken → stop) |
 | `llm/models.py` | `Item` + `ItemType` (one entry of the LLM answer), `SectionResult`, `LlmCall` (type of the LLM call) |
-| `llm/errors.py` | `ConfigError` (e.g. API key missing → stop with a message) |
+| `llm/errors.py` | `ConfigError` (e.g. API key missing → stop with a message), `LlmError` (the LLM call failed, e.g. wrong key or no internet → stop with a message) |
 | `pipeline/models.py` | `PipelineResult` (everything one run produces) |
 
 ## 6. Work split
